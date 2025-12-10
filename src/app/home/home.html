@@ -1,0 +1,71 @@
+<p (click)="render()">home works!</p>
+<table cellpadding="2">
+  <tr>
+    <td>START</td>
+    <td>{{this.start}}</td>
+  </tr>
+  <tr>
+    <td>END</td>
+    <td>{{this.end}}</td>
+  </tr>
+  <tr>
+    <td>SCALE</td>
+    <td>{{this.scale}}</td>
+  </tr>
+</table>
+<div>
+  <span (click)="pre()" class="btn"><<</span>
+  <span (click)="next()" class="btn">>></span>
+</div>
+<div>
+  <span (click)="zoomIn()" class="btn">+</span>
+  <span (click)="zoomOut()" class="btn">-</span>
+</div>
+<div id="timeline">
+  @for (bar of bars; track bar) {
+  <div class="bar y" style="top: {{bar.top}}px">
+    <div class="position-relative">
+      <span class="anchorText">{{bar?.anchorName}}</span>
+    </div>
+  </div>
+  } @empty {
+  <div>There are no items.</div>
+  } @for (month of months; track month) {
+  <div class="bar m" style="top: {{month.top}}px">
+    <div class="position-relative">
+      <span class="anchorText">{{month?.anchorName}}</span>
+    </div>
+  </div>
+  } @for (day of days; track day) {
+  <div class="bar d" style="top: {{day.top}}px">
+    <div class="position-relative">
+      <span class="anchorText">{{day?.anchorName}}</span>
+    </div>
+  </div>
+  } @for (post of posts; track post) {
+  <div class="position-relative">
+    <div class="post" style="top: {{post.top}}px">
+      <div
+        class="post-block"
+        (click)="selectPost(post)"
+        [ngClass]="{'active':post.date==selectedPost.date}"
+      >
+        <div class="post-title">
+          <span class="post-date">{{post?.date | date}}</span>
+          Born of the medival world
+        </div>
+        <div class="post-content">
+          <p>
+            Don't know why somebody deleted the original comments but the reason
+            this was not the accepted answer was because it was posted many
+            months after the accepted answer
+          </p>
+        </div>
+        <div class="post-footer">Link: linke goes here.</div>
+      </div>
+    </div>
+  </div>
+  }
+</div>
+
+<!-- <pre>{{bars | json}}</pre> -->

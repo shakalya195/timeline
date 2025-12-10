@@ -1,0 +1,86 @@
+/* Add application styles & imports to this file! */
+body {
+  font-family: sans-serif;
+}
+.btn {
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: solid thin #eee;
+  display: inline-block;
+  margin: 2px;
+}
+#timeline {
+  width: 100px;
+  height: 0px;
+  /* background-color: #ccc; */
+  position: relative;
+  /* overflow: hidden; */
+}
+.bar {
+  width: 10px;
+  border-top: 1px solid #000;
+  position: absolute;
+  font-size: 10px;
+  text-align: right;
+}
+.y {
+  width: 50px;
+}
+.m {
+  width: 20px;
+}
+.d {
+  width: 5px;
+}
+.post {
+  width: 429px;
+  border-top: 1px solid rgb(253, 36, 36);
+  position: absolute;
+  font-size: 10px;
+}
+.anchorText {
+  top: -6px;
+  position: absolute;
+  padding: 0px 3px;
+  border-radius: 4px;
+}
+.y .anchorText {
+  background: #ffc2c2;
+}
+.m .anchorText {
+  background-color: #eee;
+}
+.d .anchorText {
+  background-color: rgb(225, 253, 217);
+  font-size: 8px;
+}
+.post-block {
+  margin-left: 130px;
+  width: 300px;
+  border: solid thin #eee;
+  border-radius: 4px;
+  background: #fff;
+}
+.post-block.active {
+  z-index: 1;
+  position: absolute;
+  box-shadow: 1px 1px 5px #aaa;
+}
+.post-date {
+  background-color: #000;
+  color: #fff;
+  padding: 2px 4px;
+  border-radius: 4px;
+  margin-left: -50px;
+  cursor: pointer;
+}
+.post-block .post-title {
+  background-color: #ddd;
+  padding: 4px;
+}
+.post-block .post-content {
+  padding: 4px;
+}
+.post-block .post-footer {
+  padding: 4px;
+}
